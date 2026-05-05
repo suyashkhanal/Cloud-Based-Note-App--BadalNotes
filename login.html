@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BadalNotes Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+
+<div class="login-container">
+
+    <div class="glass login-box">
+        <h1>BadalNotes</h1>
+        <p>Your notes. Anywhere.</p>
+
+        <input id="username" placeholder="Username">
+        <input id="password" type="password" placeholder="Password">
+        <span onclick="togglePassword()" id="eye">👁️</span>
+
+        <button onclick="login()">Login</button>
+        <button class="secondary" onclick="register()">Register</button>
+    </div>
+
+</div>
+
+<script>
+    function togglePassword() {
+    let pass = document.getElementById("password");
+    let eye = document.getElementById("eye");
+
+    if (pass.type === "password") {
+        pass.type = "text";
+        eye.innerText = "🙈";
+    } else {
+        pass.type = "password";
+        eye.innerText = "👁️";
+    }
+}
+function login() {
+    fetch("login.php", {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: `username=${username.value}&password=${password.value}`
+    })
+    .then(res => res.text())
+    .then(data => {
+        if(data === "success") {
+            window.location = "index.php";
+        } else {
+            alert("Wrong login");
+        }
+    });
+}
+
+function register() {
+    fetch("register.php", {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: `username=${username.value}&password=${password.value}`
+    }).then(() => alert("Registered!"));
+}
+</script>
+
+</body>
+</html>
